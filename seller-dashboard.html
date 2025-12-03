@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard - GreenSrot Organics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .stat-card {
+            background: var(--color-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+        
+        .dashboard-section {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-neutral);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        
+        .status-warning {
+            background: #FFF3E0;
+            color: #EF6C00;
+        }
+        
+        .status-error {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        
+        .status-info {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .profile-item {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .profile-label {
+            font-weight: 600;
+            color: var(--color-text-light);
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-value {
+            color: var(--color-text);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">GreenSrot Organics</span>
+                        <span class="business-tagline">Gaon ka reliable feedstock aggregator</span>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <!-- Navigation will be populated by app.js -->
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <section class="section">
+        <div class="container">
+            <h1 id="seller-welcome" class="mb-lg">Welcome, Seller</h1>
+            
+            <!-- Quick Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-earnings">0</div>
+                    <div class="stat-label">Total Earnings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pending-payments">0</div>
+                    <div class="stat-label">Pending Payments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-sold">0 kg</div>
+                    <div class="stat-label">Total Sold</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pending-submissions">0</div>
+                    <div class="stat-label">Pending Submissions</div>
+                </div>
+            </div>
+            
+            <!-- Recent Submissions -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Recent Submissions</h3>
+                    <a href="new-submission.html" class="btn btn-primary btn-small">New Submission</a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Submission ID</th>
+                                <th>Date</th>
+                                <th>Quantity</th>
+                                <th>Quality</th>
+                                <th>Status</th>
+                                <th>Expected Price</th>
+                                <th>Final Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="submissions-table">
+                            <tr>
+                                <td colspan="7" class="text-center">
+                                    <div class="loading"></div>
+                                    Loading submissions...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Profile Information -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Profile Information</h3>
+                    <button class="btn btn-outline btn-small" onclick="editProfile()">Edit Profile</button>
+                </div>
+                
+                <div class="profile-grid">
+                    <div>
+                        <div class="profile-item">
+                            <div class="profile-label">Full Name</div>
+                            <div class="profile-value" id="profile-name">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Email</div>
+                            <div class="profile-value" id="profile-email">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Phone</div>
+                            <div class="profile-value" id="profile-phone">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Location</div>
+                            <div class="profile-value" id="profile-location">Loading...</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="profile-item">
+                            <div class="profile-label">Daily Capacity</div>
+                            <div class="profile-value" id="profile-capacity">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Rating</div>
+                            <div class="profile-value" id="profile-rating">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Bank Account</div>
+                            <div class="profile-value" id="profile-bank">Loading...</div>
+                        </div>
+                        <div class="profile-item">
+                            <div class="profile-label">Next Pickup</div>
+                            <div class="profile-value" id="next-pickup-date">Not scheduled</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <a href="new-submission.html" class="btn btn-primary">New Submission</a>
+                    <a href="packages.html" class="btn btn-outline">View Packages</a>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Seller Support</h3>
+                    <p>Need help with submissions or payments?</p>
+                    <p><strong> Support:</strong> +91-6393741885</p>
+                    <p><strong> Email:</strong> greensrot.organics@gmail.com</p>
+                    <p><em>Available 9 AM - 6 PM</em></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> GreenSrot Organics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/seller-dashboard.js"></script>
+    <script>
+        function editProfile() {
+            showToast('Profile editing feature coming soon!', 'info');
+        }
+        
+        // Update current year
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

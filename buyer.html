@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Quote - GreenSrot Organics</title>
+    <meta name="description" content="Request a quote for gobar feedstock. Bulk orders, regular supply, and customized solutions available.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+        <div class="container">
+            <span>Bulk Discounts • Quality Assured • Timely Delivery • 100+ Satisfied Buyers</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">GreenSrot Organics</span>
+                        <span class="business-tagline">Gaon ka reliable feedstock aggregator</span>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="packages.html">View Packages</a></li>
+                        <li><a href="buyer.html" class="active">Buyer Request</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="contact-info">
+                    <div class="contact-email">
+                         <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a>
+                    </div>
+                    <div class="contact-phone">
+                         <a href="tel:+916393741885">+91-6393741885</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(255, 152, 0, 0.9), rgba(255, 152, 0, 0.9));">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Get Quality Gobar Feedstock</h1>
+                <p>Request quotes for bulk orders, regular supply contracts, or custom requirements. We connect you with verified suppliers.</p>
+                <a href="#quote-form" class="btn btn-primary">Request Quote Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buyer Benefits -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Buy Through GreenSrot?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Quality Assured</h3>
+                    <p>Every batch is quality checked for moisture content, purity, and composition.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Bulk Discounts</h3>
+                    <p>Competitive pricing with volume-based discounts for large orders.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Reliable Supply</h3>
+                    <p>Consistent availability from our network of 500+ verified suppliers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Logistics Support</h3>
+                    <p>End-to-end transportation coordination across North India.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Form -->
+    <section id="quote-form" class="section">
+        <div class="container">
+            <div class="form-section">
+                <h2 class="text-center mb-lg">Request a Quote</h2>
+                
+                <form id="buyer-form">
+                    <div class="form-group">
+                        <label for="buyer_name" class="form-label">Your Name *</label>
+                        <input type="text" id="buyer_name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company" class="form-label">Company/Organization</label>
+                        <input type="text" id="company" class="form-input" placeholder="Business name (if applicable)">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="98XXX-XXXXX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="required_qty_kg" class="form-label">Required Quantity (kg) *</label>
+                        <input type="number" id="required_qty_kg" class="form-input" min="100" max="1000000" placeholder="e.g., 5000" required>
+                        <small class="form-hint">Minimum order: 100 kg. Bulk discounts available for 10,000+ kg.</small>
+                        <div id="quantity-display" class="mt-sm" style="display: none; font-weight: 500; color: var(--color-primary);"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="delivery_date" class="form-label">Preferred Delivery Date</label>
+                        <input type="date" id="delivery_date" class="form-input" min="<?php echo date('Y-m-d'); ?>">
+                        <small class="form-hint">Allow 3-5 days for processing and delivery</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quality_preference" class="form-label">Quality Preference</label>
+                        <select id="quality_preference" class="form-select">
+                            <option value="">Any Quality</option>
+                            <option value="fresh">Fresh (for biogas)</option>
+                            <option value="semi-composted">Semi-Composted (for farming)</option>
+                            <option value="composted">Composted (premium organic)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="delivery_location" class="form-label">Delivery Location</label>
+                        <input type="text" id="delivery_location" class="form-input" placeholder="City, District, State">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes" class="form-label">Additional Requirements</label>
+                        <textarea id="notes" class="form-textarea" placeholder="Any specific requirements, frequency of delivery, packaging preferences, etc." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-group">
+                            <input type="checkbox" id="regular_supply" name="regular_supply">
+                            <span>I'm interested in regular supply (weekly/monthly)</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary submit-btn" style="width: 100%;">
+                            Submit Quote Request
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <small>We'll contact you within 24 hours with competitive pricing and availability.</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common Use Cases -->
+    <section class="section" style="background-color: var(--color-neutral-light);">
+        <div class="container">
+            <h2 class="section-title">Common Buyer Types</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Biogas Plants</h3>
+                    <p>Regular supply of fresh gobar for biogas production. We specialize in large-scale biogas feedstock.</p>
+                    <div class="text-small" style="color: var(--color-primary);">Minimum: 5,000 kg per delivery</div>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Organic Farms</h3>
+                    <p>Composted and semi-composted gobar for organic farming and soil enrichment.</p>
+                    <div class="text-small" style="color: var(--color-primary);">Bulk discounts available</div>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Vermicompost Units</h3>
+                    <p>Semi-composted feedstock ideal for vermicomposting operations.</p>
+                    <div class="text-small" style="color: var(--color-primary);">Custom quality specifications</div>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Industrial Buyers</h3>
+                    <p>Large-scale procurement for bio-CNG plants, organic fertilizer units, and more.</p>
+                    <div class="text-small" style="color: var(--color-primary);">Long-term contracts available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenSrot Organics</h3>
+                    <p>Gaon ka reliable feedstock aggregator</p>
+                    <p>Transforming agricultural waste into sustainable energy through transparent aggregation.</p>
+                    <div class="contact-info mt-md">
+                        <p> <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a></p>
+                        <p> <a href="tel:+916393741885">+91-6393741885</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="packages.html">View Packages</a></li>
+                        <li><a href="buyer.html">Request Quote</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enterprise Solutions</h3>
+                    <p>For large-scale requirements, tender participation, or custom agreements:</p>
+                    <p><strong> Enterprise Sales:</strong> +91-6393741885</p>
+                    <p><strong> Email:</strong> greensrot.organics@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> GreenSrot Organics. All rights reserved.</p>
+                <p>All quotes are valid for 7 days. Prices include GST.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    /* ===== BUYER FORM HANDLING ===== */
+    document.addEventListener('DOMContentLoaded', function() {
+        const buyerForm = document.getElementById('buyer-form');
+        
+        if (buyerForm) {
+            initBuyerForm();
+        }
+    });
+    
+    function initBuyerForm() {
+        const form = document.getElementById('buyer-form');
+        const submitBtn = form.querySelector('.submit-btn');
+        
+        // Set minimum date for delivery
+        const deliveryDateInput = document.getElementById('delivery_date');
+        if (deliveryDateInput) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            deliveryDateInput.min = tomorrow.toISOString().split('T')[0];
+        }
+        
+        // Pre-fill from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const supplier = urlParams.get('supplier');
+        const qty = urlParams.get('qty');
+        
+        if (supplier) {
+            const notes = document.getElementById('notes');
+            if (notes) {
+                notes.value = `Interested in supplier: ${supplier}\n${notes.value || ''}`;
+            }
+        }
+        
+        if (qty) {
+            const qtyInput = document.getElementById('required_qty_kg');
+            if (qtyInput) {
+                qtyInput.value = qty;
+            }
+        }
+        
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!validateBuyerForm()) {
+                return;
+            }
+            
+            // Get form data
+            const formData = {
+                buyer_name: document.getElementById('buyer_name').value.trim(),
+                company: document.getElementById('company').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                required_qty_kg: document.getElementById('required_qty_kg').value,
+                delivery_date: document.getElementById('delivery_date').value,
+                notes: document.getElementById('notes').value.trim() + 
+                      (document.getElementById('quality_preference').value ? 
+                       `\nQuality Preference: ${document.getElementById('quality_preference').value}` : '') +
+                      (document.getElementById('delivery_location').value ? 
+                       `\nDelivery Location: ${document.getElementById('delivery_location').value}` : '')
+            };
+            
+            // Set loading state
+            setLoading(submitBtn, true);
+            
+            try {
+                // Submit to API
+                const response = await API.contactUs(formData);
+                
+                // Show success message
+                showToast('Quote request submitted successfully! We will contact you within 24 hours.', 'success');
+                
+                // Reset form
+                form.reset();
+                
+                // Redirect to thank you page after delay
+                setTimeout(() => {
+                    window.location.href = 'thankyou.html?type=buyer';
+                }, 1500);
+                
+            } catch (error) {
+                showToast(error.message || 'Failed to submit quote request. Please try again.', 'error');
+                console.error('Buyer form error:', error);
+            } finally {
+                setLoading(submitBtn, false);
+            }
+        });
+        
+        // Real-time validation
+        const inputs = form.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                validateField(this);
+            });
+            
+            input.addEventListener('input', function() {
+                clearFieldError(this);
+            });
+        });
+        
+        // Quantity display
+        const qtyInput = document.getElementById('required_qty_kg');
+        if (qtyInput) {
+            qtyInput.addEventListener('input', function() {
+                const value = parseInt(this.value) || 0;
+                const display = document.getElementById('quantity-display');
+                
+                if (display && value > 0) {
+                    const tons = (value / 1000).toFixed(1);
+                    display.textContent = ` ${tons} metric tons`;
+                    display.style.display = 'block';
+                    
+                    // Show bulk discount message
+                    if (value >= 10000) {
+                        display.innerHTML += `<br><small style="color: var(--color-accent);">Bulk discount applies!</small>`;
+                    }
+                }
+            });
+        }
+    }
+    
+    function validateBuyerForm() {
+        let isValid = true;
+        
+        // Validate required fields
+        const requiredFields = [
+            { id: 'buyer_name', name: 'Name' },
+            { id: 'email', name: 'Email' },
+            { id: 'phone', name: 'Phone Number' },
+            { id: 'required_qty_kg', name: 'Required Quantity' }
+        ];
+        
+        requiredFields.forEach(field => {
+            const element = document.getElementById(field.id);
+            const value = element ? element.value.trim() : '';
+            
+            if (!validateRequired(value)) {
+                showFieldError(element, `${field.name} is required`);
+                isValid = false;
+            }
+        });
+        
+        // Validate email
+        const email = document.getElementById('email').value.trim();
+        if (validateRequired(email) && !validateEmail(email)) {
+            showFieldError(document.getElementById('email'), 'Please enter a valid email address');
+            isValid = false;
+        }
+        
+        // Validate phone
+        const phone = document.getElementById('phone').value.trim();
+        if (validateRequired(phone)) {
+            const phoneRegex = /^[6-9]\d{2}-\d{3}-\d{4}$/;
+            if (!phoneRegex.test(phone)) {
+                showFieldError(document.getElementById('phone'), 'Please enter a valid Indian phone number');
+                isValid = false;
+            }
+        }
+        
+        // Validate quantity
+        const quantity = document.getElementById('required_qty_kg').value;
+        if (!validateNumber(quantity, 100, 1000000)) {
+            showFieldError(document.getElementById('required_qty_kg'), 
+                'Quantity must be between 100 and 1,000,000 kg');
+            isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    function validateField(field) {
+        const value = field.value.trim();
+        const fieldId = field.id;
+        
+        switch (fieldId) {
+            case 'buyer_name':
+                if (!validateRequired(value)) {
+                    showFieldError(field, 'Name is required');
+                    return false;
+                }
+                break;
+                
+            case 'email':
+                if (!validateRequired(value)) {
+                    showFieldError(field, 'Email is required');
+                    return false;
+                }
+                if (!validateEmail(value)) {
+                    showFieldError(field, 'Please enter a valid email address');
+                    return false;
+                }
+                break;
+                
+            case 'phone':
+                if (!validateRequired(value)) {
+                    showFieldError(field, 'Phone number is required');
+                    return false;
+                }
+                const phoneRegex = /^[6-9]\d{2}-\d{3}-\d{4}$/;
+                if (!phoneRegex.test(value)) {
+                    showFieldError(field, 'Please enter a valid Indian phone number');
+                    return false;
+                }
+                break;
+                
+            case 'required_qty_kg':
+                if (!validateRequired(value)) {
+                    showFieldError(field, 'Required quantity is required');
+                    return false;
+                }
+                if (!validateNumber(value, 100, 1000000)) {
+                    showFieldError(field, 'Quantity must be between 100 and 1,000,000 kg');
+                    return false;
+                }
+                break;
+        }
+        
+        clearFieldError(field);
+        return true;
+    }
+    </script>
+    <script>
+        // Update current year
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

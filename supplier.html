@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Supplier - GreenSrot Organics</title>
+    <meta name="description" content="Register as a gobar supplier and start earning from agricultural waste. Join India's trusted feedstock aggregator.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+        <div class="container">
+            <span>Farmers Earn Upto 10,000 Monthly • Free Registration • Transport Assistance Available</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">GreenSrot Organics</span>
+                        <span class="business-tagline">Gaon ka reliable feedstock aggregator</span>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html" class="active">Become a Supplier</a></li>
+                        <li><a href="packages.html">View Packages</a></li>
+                        <li><a href="buyer.html">Buyer Request</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="contact-info">
+                    <div class="contact-email">
+                         <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a>
+                    </div>
+                    <div class="contact-phone">
+                         <a href="tel:+916393741885">+91-6393741885</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.9));">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Turn Waste into Wealth</h1>
+                <p>Register as a supplier and earn regular income from your gobar. We handle everything from quality check to payment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="section">
+        <div class="container">
+            <div class="form-section">
+                <h2 class="text-center mb-lg">Supplier Registration Form</h2>
+                
+                <div class="benefits-card mb-lg" style="background: #E8F5E9; padding: var(--spacing-md); border-radius: var(--border-radius);">
+                    <h4 style="color: var(--color-primary-dark);">Benefits of Registering:</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li> Guaranteed monthly income</li>
+                        <li> Free quality testing</li>
+                        <li> Transportation coordination</li>
+                        <li> Timely payments</li>
+                        <li> Market linkage to premium buyers</li>
+                    </ul>
+                </div>
+                
+                <form id="supplier-form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="98XXX-XXXXX" required>
+                        <small class="form-hint">We'll contact you on this number</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location" class="form-label">Village/Town *</label>
+                        <input type="text" id="location" class="form-input" placeholder="Enter your village and district" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="daily_capacity_kg" class="form-label">Daily Gobar Production (kg) *</label>
+                        <input type="number" id="daily_capacity_kg" class="form-input" min="1" max="100000" placeholder="e.g., 2000" required>
+                        <small class="form-hint">Approximate daily quantity in kilograms</small>
+                        <div id="capacity-display" class="mt-sm" style="display: none; font-weight: 500; color: var(--color-primary);"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Transport Available?</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="transport" name="transport">
+                            <label for="transport">I can arrange transportation for delivery</label>
+                        </div>
+                        <small class="form-hint">Check if you have access to tractor/truck</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="remarks" class="form-label">Additional Information</label>
+                        <textarea id="remarks" class="form-textarea" placeholder="Any specific details about your gobar quality, availability timings, etc." rows="3"></textarea>
+                    </div>
+                    
+                    <!-- Earnings Estimate Display -->
+                    <div id="earnings-display" class="mb-lg" style="display: none;"></div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary submit-btn" style="width: 100%;">
+                            Register as Supplier
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <small>By registering, you agree to our terms and conditions. We respect your privacy.</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background-color: var(--color-neutral-light);">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How much can I earn as a supplier?</h4>
+                    <p>Earnings depend on quantity and quality. On average, farmers earn 2-4 per kg. With 2000kg daily production, you can earn 10,000-15,000 monthly.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>What quality of gobar is accepted?</h4>
+                    <p>We accept fresh, semi-composted, and fully composted gobar. Our team will assess quality and provide guidance for better pricing.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>How are payments processed?</h4>
+                    <p>Payments are made via bank transfer within 7 days of successful delivery. We provide transparent invoices and payment tracking.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Is there any registration fee?</h4>
+                    <p>No, registration is completely free. We only earn when you earn - through a small service fee on successful transactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenSrot Organics</h3>
+                    <p>Gaon ka reliable feedstock aggregator</p>
+                    <p>Transforming agricultural waste into sustainable energy through transparent aggregation.</p>
+                    <div class="contact-info mt-md">
+                        <p> <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a></p>
+                        <p> <a href="tel:+916393741885">+91-6393741885</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="packages.html">View Packages</a></li>
+                        <li><a href="buyer.html">Request Quote</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Need help with registration? Contact our farmer support team:</p>
+                    <p><strong> Farmer Helpline:</strong> +91-6393741885 (9 AM - 6 PM)</p>
+                    <p><strong> Email:</strong> greensrot.organics@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> GreenSrot Organics. All rights reserved.</p>
+                <p>Partnered with Reliance Bioenergy for sustainable energy solutions.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/supplier.js"></script>
+    <script>
+        // Update current year
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

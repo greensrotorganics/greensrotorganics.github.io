@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - GreenSrot Organics</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">{{BUSINESS_NAME}}</span>
+                        <span class="business-tagline">{{BUSINESS_TAGLINE}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 404 Content -->
+    <section class="error-page">
+        <div class="container">
+            <div class="text-center">
+                <div class="error-code">404</div>
+                <h2>Page Not Found</h2>
+                <div class="error-message mb-lg">
+                    <p>The page you're looking for doesn't exist or has been moved.</p>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+                    <a href="supplier.html" class="btn btn-outline">Become a Supplier</a>
+                </div>
+                
+                <div class="mt-lg">
+                    <p><strong>Popular Pages:</strong></p>
+                    <div class="quick-links" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+                        <a href="inventory.html">View Inventory</a>
+                        <a href="buyer.html">Request Quote</a>
+                        <a href="dashboard.html">Dashboard</a>
+                        <a href="tel:{{CONTACT_PHONE}}">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{{BUSINESS_NAME}}</h3>
+                    <p>{{BUSINESS_TAGLINE}}</p>
+                    <p>Transforming agricultural waste into sustainable energy through transparent aggregation.</p>
+                    <div class="contact-info mt-md">
+                        <p>📧 <a href="mailto:{{PRIMARY_EMAIL}}">{{PRIMARY_EMAIL}}</a></p>
+                        <p>📞 <a href="tel:{{CONTACT_PHONE}}">{{CONTACT_PHONE}}</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="inventory.html">View Inventory</a></li>
+                        <li><a href="buyer.html">Request Quote</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+                <p>Error 404 - Page Not Found</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initCurrentYear();
+        initContactInfo();
+    });
+    </script>
+</body>
+</html>

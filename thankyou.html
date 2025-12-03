@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You - GreenSrot Organics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-icon {
+            font-size: 4rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .next-steps {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) auto;
+            max-width: 600px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-neutral);
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .step-number {
+            background: var(--color-primary);
+            color: var(--color-white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">{{BUSINESS_NAME}}</span>
+                        <span class="business-tagline">{{BUSINESS_TAGLINE}}</span>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    ☰
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="inventory.html">View Inventory</a></li>
+                        <li><a href="buyer.html">Buyer Request</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="contact-info">
+                    <div class="contact-email">
+                        ✉ <a href="mailto:{{PRIMARY_EMAIL}}">{{PRIMARY_EMAIL}}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Success Message -->
+    <section class="section" style="min-height: 60vh; display: flex; align-items: center;">
+        <div class="container">
+            <div class="text-center">
+                <div class="success-icon">✅</div>
+                <h1>Thank You!</h1>
+                
+                <div id="success-message">
+                    <p>Your submission has been received successfully.</p>
+                </div>
+                
+                <div class="next-steps">
+                    <h3>What Happens Next?</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>Confirmation Call</strong>
+                            <p>Our team will contact you within 24 hours to verify details.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>Documentation</strong>
+                            <p>We'll guide you through the registration and verification process.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>Onboarding</strong>
+                            <p>You'll receive access to your supplier/buyer dashboard.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>Start Trading</strong>
+                            <p>Begin supplying/buying gobar through our platform.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info mt-lg">
+                    <p><strong>Need immediate assistance?</strong></p>
+                    <p>📞 Call us: <a href="tel:{{CONTACT_PHONE}}">{{CONTACT_PHONE}}</a></p>
+                    <p>📧 Email: <a href="mailto:{{PRIMARY_EMAIL}}">{{PRIMARY_EMAIL}}</a></p>
+                </div>
+                
+                <div class="cta-buttons mt-lg">
+                    <a href="index.html" class="btn btn-primary">Back to Home</a>
+                    <a href="dashboard.html" class="btn btn-outline">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>{{BUSINESS_NAME}}</h3>
+                    <p>{{BUSINESS_TAGLINE}}</p>
+                    <p>Transforming agricultural waste into sustainable energy through transparent aggregation.</p>
+                    <div class="contact-info mt-md">
+                        <p>📧 <a href="mailto:{{PRIMARY_EMAIL}}">{{PRIMARY_EMAIL}}</a></p>
+                        <p>📞 <a href="tel:{{CONTACT_PHONE}}">{{CONTACT_PHONE}}</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="inventory.html">View Inventory</a></li>
+                        <li><a href="buyer.html">Request Quote</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Working Hours</h3>
+                    <p>Monday - Saturday: 9 AM - 6 PM</p>
+                    <p>Sunday: 10 AM - 4 PM</p>
+                    <p>Emergency support available 24/7 for registered members.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> {{BUSINESS_NAME}}. All rights reserved.</p>
+                <p>Thank you for choosing sustainable agriculture!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Customize message based on submission type
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const messageElement = document.getElementById('success-message');
+        
+        if (type === 'supplier' && messageElement) {
+            messageElement.innerHTML = `
+                <p>Your supplier registration has been received successfully.</p>
+                <p><strong>Welcome to the GreenSrot family!</strong> We're excited to help you turn agricultural waste into regular income.</p>
+            `;
+        } else if (type === 'buyer' && messageElement) {
+            messageElement.innerHTML = `
+                <p>Your quote request has been submitted successfully.</p>
+                <p><strong>Thank you for your interest!</strong> We'll provide competitive pricing and availability information within 24 hours.</p>
+            `;
+        }
+        
+        // Update contact info
+        initContactInfo();
+        initCurrentYear();
+    });
+    </script>
+</body>
+</html>

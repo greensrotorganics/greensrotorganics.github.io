@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GreenSrot Organics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--color-neutral);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--color-text-light);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .auth-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+        
+        .auth-content {
+            display: none;
+        }
+        
+        .auth-content.active {
+            display: block;
+        }
+        
+        .user-type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .user-type-btn {
+            padding: 1rem;
+            border: 2px solid var(--color-neutral);
+            border-radius: var(--border-radius);
+            background: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-type-btn:hover {
+            border-color: var(--color-primary-light);
+        }
+        
+        .user-type-btn.selected {
+            border-color: var(--color-primary);
+            background-color: rgba(46, 125, 50, 0.05);
+        }
+        
+        .user-type-btn i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 1rem;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--color-neutral);
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            position: relative;
+            color: var(--color-text-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">GreenSrot Organics</span>
+                        <span class="business-tagline">Gaon ka reliable feedstock aggregator</span>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="packages.html">Buy Packages</a></li>
+                        <li><a href="buyer.html">Buyer Request</a></li>
+                        <li><a href="login.html" class="active">Login</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Container -->
+    <section class="section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-form" class="auth-content active">
+                    <h2 class="text-center mb-lg">Welcome Back</h2>
+                    
+                    <form id="login-form-content">
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Email or Phone</label>
+                            <input type="text" id="login-email" class="form-input" placeholder="Enter email or phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <input type="password" id="login-password" class="form-input" placeholder="Enter password" required>
+                        </div>
+                        
+                        <div class="forgot-password">
+                            <a href="forgot-password.html">Forgot Password?</a>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Login
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="divider">
+                        <span>Or continue as</span>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p>Don't have an account? <a href="#" class="switch-to-register">Register here</a></p>
+                    </div>
+                </div>
+                
+                <!-- Registration Form -->
+                <div id="register-form" class="auth-content">
+                    <h2 class="text-center mb-lg">Create Account</h2>
+                    
+                    <div class="user-type-selection">
+                        <div class="user-type-btn" data-type="seller">
+                            <div></div>
+                            <strong>Seller</strong>
+                            <small>Sell gobar to us</small>
+                        </div>
+                        <div class="user-type-btn" data-type="buyer">
+                            <div></div>
+                            <strong>Buyer</strong>
+                            <small>Buy packages from us</small>
+                        </div>
+                    </div>
+                    
+                    <form id="register-form-content">
+                        <input type="hidden" id="register-user-type" value="">
+                        
+                        <div class="form-group">
+                            <label for="register-fullname" class="form-label">Full Name *</label>
+                            <input type="text" id="register-fullname" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-email" class="form-label">Email Address *</label>
+                            <input type="email" id="register-email" class="form-input" placeholder="Enter email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-phone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="register-phone" class="form-input" placeholder="98XXX-XXXXX" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-password" class="form-label">Password *</label>
+                            <input type="password" id="register-password" class="form-input" placeholder="Create password (min 8 characters)" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="register-confirm-password" class="form-label">Confirm Password *</label>
+                            <input type="password" id="register-confirm-password" class="form-input" placeholder="Confirm password" required>
+                        </div>
+                        
+                        <!-- Seller Specific Fields (hidden by default) -->
+                        <div id="seller-fields" class="hidden">
+                            <div class="form-group">
+                                <label for="seller-capacity" class="form-label">Daily Gobar Production (kg)</label>
+                                <input type="number" id="seller-capacity" class="form-input" placeholder="Approximate daily quantity">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="seller-location" class="form-label">Location</label>
+                                <input type="text" id="seller-location" class="form-input" placeholder="Village, District">
+                            </div>
+                        </div>
+                        
+                        <!-- Buyer Specific Fields (hidden by default) -->
+                        <div id="buyer-fields" class="hidden">
+                            <div class="form-group">
+                                <label for="buyer-business" class="form-label">Business Name</label>
+                                <input type="text" id="buyer-business" class="form-input" placeholder="Company/Organization name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="buyer-address" class="form-label">Business Address</label>
+                                <textarea id="buyer-address" class="form-textarea" rows="2" placeholder="Full business address"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-group">
+                                <input type="checkbox" id="register-terms" required>
+                                <span>I agree to the <a href="terms.html">Terms & Conditions</a> and <a href="privacy.html">Privacy Policy</a></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="divider">
+                        <span>Already have an account?</span>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p><a href="#" class="switch-to-login">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section" style="background-color: var(--color-neutral-light);">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>For Sellers</h3>
+                    <ul>
+                        <li> Track your sales</li>
+                        <li> View payment status</li>
+                        <li> Schedule pickups</li>
+                        <li> Access seller dashboard</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>For Buyers</h3>
+                    <ul>
+                        <li> View package prices</li>
+                        <li> Track orders</li>
+                        <li> Access bulk discounts</li>
+                        <li> Manage deliveries</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Secure & Reliable</h3>
+                    <ul>
+                        <li> Bank-level security</li>
+                        <li> Encrypted data</li>
+                        <li> 24/7 support</li>
+                        <li> Regular updates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenSrot Organics</h3>
+                    <p>Gaon ka reliable feedstock aggregator</p>
+                    <div class="contact-info mt-md">
+                        <p> <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a></p>
+                        <p> <a href="tel:+916393741885">+91-6393741885</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <p>Need help with login?</p>
+                    <p><strong> Support:</strong> +91-6393741885</p>
+                    <p><strong> Email:</strong> greensrot.organics@gmail.com</p>
+                    <p><em>Available 9 AM - 6 PM</em></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> GreenSrot Organics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Update current year
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>

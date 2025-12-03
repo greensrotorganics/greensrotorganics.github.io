@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Packages - GreenSrot Organics</title>
+    <meta name="description" content="Browse our gobar feedstock packages. Quality assured, competitive pricing, bulk discounts available.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+        <div class="container">
+            <span>Company Owned • Quality Guaranteed • Bulk Discounts • Same Day Delivery Available</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/logo.png" alt="GreenSrot Organics Logo">
+                    <div class="logo-text">
+                        <span class="business-name">GreenSrot Organics</span>
+                        <span class="business-tagline">Gaon ka reliable feedstock aggregator</span>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    
+                </button>
+                
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Become a Supplier</a></li>
+                        <li><a href="packages.html" class="active">Buy Packages</a></li>
+                        <li><a href="buyer.html">Buyer Request</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="contact-info">
+                    <div class="contact-email">
+                         <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a>
+                    </div>
+                    <div class="contact-phone">
+                         <a href="tel:+916393741885">+91-6393741885</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(139, 195, 74, 0.9), rgba(139, 195, 74, 0.9));">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Gobar Packages</h1>
+                <p>Direct from GreenSrot Organics - Your trusted feedstock supplier. No middlemen, best prices guaranteed.</p>
+                <a href="#packages" class="btn btn-primary">View Packages</a>
+                <a href="login.html" class="btn btn-secondary">Login for Bulk Discounts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="section">
+        <div class="container">
+            <div class="filters">
+                <h3 class="mb-md">Filter Packages</h3>
+                <form id="packages-filters">
+                    <div class="filter-group">
+                        <div class="filter-item">
+                            <label for="filter-quality" class="form-label">Quality</label>
+                            <select id="filter-quality" class="form-select">
+                                <option value="">All Qualities</option>
+                                <option value="fresh">Fresh</option>
+                                <option value="semi-composted">Semi-Composted</option>
+                                <option value="composted">Composted</option>
+                                <option value="dry">Dry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="filter-min-price" class="form-label">Min Price (/kg)</label>
+                            <input type="number" id="filter-min-price" class="form-input" placeholder="Min" min="1" max="10">
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="filter-max-price" class="form-label">Max Price (/kg)</label>
+                            <input type="number" id="filter-max-price" class="form-input" placeholder="Max" min="1" max="10">
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="filter-min-qty" class="form-label">Min Quantity (kg)</label>
+                            <input type="number" id="filter-min-qty" class="form-input" placeholder="Min" min="100">
+                        </div>
+                        
+                        <div class="filter-item">
+                            <label for="filter-sort" class="form-label">Sort By</label>
+                            <select id="filter-sort" class="form-select">
+                                <option value="price_asc">Price: Low to High</option>
+                                <option value="price_desc">Price: High to Low</option>
+                                <option value="quantity_desc">Quantity: High to Low</option>
+                                <option value="discount_desc">Best Discount</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-item">
+                            <button type="submit" class="btn btn-primary">Apply Filters</button>
+                            <button type="button" id="reset-filters" class="btn btn-outline">Reset</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div id="packages-loading" class="text-center" style="display: none;">
+                <div class="loading" style="margin: 2rem auto;"></div>
+                <p>Loading packages...</p>
+            </div>
+            
+            <!-- Packages Grid -->
+            <div id="packages-container" class="packages-grid">
+                <!-- Packages will be loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div id="pagination" class="mt-lg"></div>
+            
+            <!-- Bulk Order CTA -->
+            <div class="text-center mt-xl">
+                <h3>Need Custom Quantities?</h3>
+                <p class="mb-md">Register as a buyer to access bulk pricing, custom packages, and priority delivery.</p>
+                <a href="buyer.html" class="btn btn-primary btn-large">Request Custom Quote</a>
+                <a href="login.html" class="btn btn-outline">Login for Existing Buyers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Guarantee -->
+    <section class="section" style="background-color: var(--color-neutral-light);">
+        <div class="container">
+            <h2 class="section-title">Why Buy From GreenSrot?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Quality Guaranteed</h3>
+                    <p>Every batch is tested for moisture content, purity, and nutrient levels. Consistent quality every time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Fixed Pricing</h3>
+                    <p>No price fluctuations. We maintain stable pricing with transparent costs - no hidden charges.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Bulk Discounts</h3>
+                    <p>Volume-based discounts for registered buyers. Save up to 15% on large orders.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Reliable Supply</h3>
+                    <p>Never run out of feedstock. We maintain buffer stock for urgent requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Order -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">How to Order</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Browse Packages</h4>
+                        <p>View our available packages with transparent pricing and quality specifications.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Register/Login</h4>
+                        <p>Create an account or login to access bulk pricing and place orders.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Place Order</h4>
+                        <p>Select package, quantity, delivery date, and make payment.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Receive Delivery</h4>
+                        <p>Get quality-checked feedstock delivered to your location on schedule.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GreenSrot Organics</h3>
+                    <p>Gaon ka reliable feedstock aggregator</p>
+                    <p>Your trusted gobar feedstock aggregator. We buy from farmers and sell to industries.</p>
+                    <div class="contact-info mt-md">
+                        <p> <a href="mailto:greensrot.organics@gmail.com">greensrot.organics@gmail.com</a></p>
+                        <p> <a href="tel:+916393741885">+91-6393741885</a></p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="supplier.html">Sell Gobar to Us</a></li>
+                        <li><a href="packages.html">Buy Packages</a></li>
+                        <li><a href="buyer.html">Become a Buyer</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Buyer Support</h3>
+                    <p>For package inquiries, bulk orders, and delivery queries:</p>
+                    <p><strong> Buyer Helpline:</strong> +91-6393741885</p>
+                    <p><strong> Email:</strong> greensrot.organics@gmail.com</p>
+                    <p><em>Office Hours: 9 AM - 6 PM (Mon-Sat)</em></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span class="current-year">2024</span> GreenSrot Organics. All rights reserved.</p>
+                <p>Packages are updated daily. Prices are inclusive of GST.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/packages.js"></script>
+    <script>
+        // Update current year
+        document.querySelectorAll('.current-year').forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
